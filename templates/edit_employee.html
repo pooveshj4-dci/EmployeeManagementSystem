@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Employee</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            max-width: 650px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 95%;
+            padding: 12px;
+            margin: 10px 0;
+        }
+
+        button {
+            background: #2457a7;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Employee</h1>
+
+    <p>{{ message }}</p>
+
+    <form method="POST">
+
+        <input type="text" name="first_name"
+               value="{{ employee.first_name }}" required>
+
+        <input type="text" name="last_name"
+               value="{{ employee.last_name or '' }}">
+
+        <input type="email" name="email"
+               value="{{ employee.email }}" required>
+
+        <input type="text" name="phone"
+               value="{{ employee.phone or '' }}">
+
+        <input type="text" name="department"
+               value="{{ employee.department or '' }}">
+
+        <input type="text" name="job_role"
+               value="{{ employee.job_role or '' }}">
+
+        <label>Hire Date</label>
+
+        <input type="date" name="hire_date"
+               value="{{ employee.hire_date.strftime('%Y-%m-%d') if employee.hire_date else '' }}">
+
+        <button type="submit">Update Employee</button>
+
+        <a href="{{ url_for('employees_page') }}">Cancel</a>
+
+    </form>
+
+</div>
+
+</body>
+</html>

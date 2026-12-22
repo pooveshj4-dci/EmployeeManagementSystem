@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance Management</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 1000px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #243b64;
+        }
+
+        select {
+            padding: 12px;
+            width: 300px;
+        }
+
+        button {
+            padding: 12px 20px;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .checkin {
+            background: green;
+        }
+
+        .checkout {
+            background: #2457a7;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #243b64;
+            color: white;
+        }
+
+        .message {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Attendance Management System</h1>
+
+    <h2>Employee Attendance</h2>
+
+    <p class="message">{{ message }}</p>
+
+    {% if employees %}
+
+    <form method="POST">
+
+        <label>Select Employee:</label>
+
+        <select name="employee_id" required>
+
+            <option value="">Select Employee</option>
+
+            {% for employee in employees %}
+
+            <option value="{{ employee.employee_id }}">
+                {{ employee.first_name }}
+                {{ employee.last_name or '' }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <br><br>
+
+        <button
+            type="submit"
+            name="action"
+            value="check_in"
+            class="checkin">
+            Check In
+        </button>
+
+        <button
+            type="submit"
+            name="action"
+            value="check_out"
+            class="checkout">
+            Check Out
+        </button>
+
+    </form>
+
+    {% else %}
+
+    <p>Please register an employee first.</p>
+
+    {% endif %}
+
+    <h2>Attendance History</h2>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Employee Name</th>
+            <th>Date</th>
+            <th>Check In</th>
+            <th>Check Out</th>
+            <th>Status</th>
+        </tr>
+
+        {% for record in records %}
+
+        <tr>
+
+            <td>{{ record.id }}</td>
+
+            <td>
+                {{ record.first_name }}
+                {{ record.last_name or '' }}
+            </td>
+
+            <td>{{ record.attendance_date }}</td>
+
+            <td>{{ record.check_in or '-' }}</td>
+
+            <td>{{ record.check_out or 'Not Checked Out' }}</td>
+
+            <td>{{ record.status }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="/employees">Back to Employees</a>
+
+    <br><br>
+
+    <a href="/departments">Back to Departments</a>
+
+</div>
+
+</body>
+</html>

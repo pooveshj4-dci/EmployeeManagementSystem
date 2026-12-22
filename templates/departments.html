@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Department Management</title>
+</head>
+
+<body>
+
+<h1>Department Management System</h1>
+
+<h2>Add Department</h2>
+
+<p style="color:green;">{{ message }}</p>
+
+<form method="POST">
+
+    <input type="text"
+           name="department_name"
+           placeholder="Department Name"
+           required>
+
+    <textarea name="description"
+              placeholder="Department Description"></textarea>
+
+    <button type="submit">Add Department</button>
+
+</form>
+
+<h2>Department List</h2>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>ID</th>
+        <th>Department Name</th>
+        <th>Description</th>
+    </tr>
+
+    {% for department in departments %}
+
+    <tr>
+        <td>{{ department.department_id }}</td>
+        <td>{{ department.department_name }}</td>
+        <td>{{ department.description or '' }}</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<br>
+
+<a href="/employees">Back to Employees</a>
+
+</body>
+</html>
