@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>Leave Management System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 1000px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #243b64;
+        }
+
+        input, select, textarea {
+            width: 95%;
+            padding: 12px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #2457a7;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #243b64;
+            color: white;
+        }
+
+        .message {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Leave Management System</h1>
+
+    <h2>Apply for Leave</h2>
+
+    <p class="message">{{ message }}</p>
+
+    {% if employees %}
+
+    <form method="POST">
+
+        <label>Select Employee</label>
+
+        <select name="employee_id" required>
+
+            <option value="">Select Employee</option>
+
+            {% for employee in employees %}
+
+            <option value="{{ employee.employee_id }}">
+                {{ employee.first_name }}
+                {{ employee.last_name or '' }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <label>Leave Type</label>
+
+        <select name="leave_type" required>
+
+            <option value="">Select Leave Type</option>
+            <option value="Casual Leave">Casual Leave</option>
+            <option value="Sick Leave">Sick Leave</option>
+            <option value="Personal Leave">Personal Leave</option>
+            <option value="Annual Leave">Annual Leave</option>
+
+        </select>
+
+        <label>Start Date</label>
+
+        <input type="date" name="start_date" required>
+
+        <label>End Date</label>
+
+        <input type="date" name="end_date" required>
+
+        <label>Reason</label>
+
+        <textarea name="reason"
+                  placeholder="Enter Leave Reason"></textarea>
+
+        <button type="submit">
+            Submit Leave
+        </button>
+
+    </form>
+
+    {% else %}
+
+    <p>Please register an employee first.</p>
+
+    {% endif %}
+
+    <h2>Leave Application Records</h2>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Employee</th>
+            <th>Leave Type</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for leave in leave_records %}
+
+        <tr>
+
+            <td>{{ leave.id }}</td>
+
+            <td>
+                {{ leave.first_name }}
+                {{ leave.last_name or '' }}
+            </td>
+
+            <td>{{ leave.leave_type }}</td>
+
+            <td>{{ leave.start_date }}</td>
+
+            <td>{{ leave.end_date }}</td>
+
+            <td>{{ leave.reason or '-' }}</td>
+
+            <td>{{ leave.status }}</td>
+            <td>
+
+    {% if leave.status == 'Pending' %}
+
+    <form method="POST"
+          action="{{ url_for('update_leave_status',
+          leave_id=leave.id) }}">
+
+        <button type="submit"
+                name="status"
+                value="Approved"
+                style="background:green;color:white;">
+            Approve
+        </button>
+
+        <button type="submit"
+                name="status"
+                value="Rejected"
+                style="background:red;color:white;">
+            Reject
+        </button>
+
+    </form>
+
+    {% else %}
+
+        {{ leave.status }}
+
+    {% endif %}
+
+</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="/employees">Back to Employees</a>
+
+    <br><br>
+
+    <a href="/attendance">Back to Attendance</a>
+
+</div>
+
+</body>
+</html>
