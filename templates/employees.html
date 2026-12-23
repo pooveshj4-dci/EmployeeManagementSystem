@@ -4,60 +4,274 @@
     <title>Employee Management System</title>
 
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f2f4f8;
-            margin: 30px;
-        }
 
-        h1 {
-            text-align: center;
-            color: #243b64;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
 
-        .container {
-            background: white;
-            padding: 25px;
-            max-width: 1000px;
-            margin: auto;
-            border-radius: 10px;
-        }
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #eef2ff, #f8fafc);
+    padding: 40px 20px;
+    color: #334155;
+}
 
-        input {
-            padding: 10px;
-            margin: 8px;
-            width: 42%;
-        }
+/* Main Container */
 
-        button {
-            padding: 12px 25px;
-            background: #2457a7;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
+.container {
+    background: #ffffff;
+    padding: 35px;
+    max-width: 1100px;
+    margin: auto;
+    border-radius: 18px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+}
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 25px;
-        }
+/* Heading */
 
-        th, td {
-            border: 1px solid #ddd;
-            padding: 10px;
-            text-align: left;
-        }
+h1 {
+    text-align: center;
+    color: #1e293b;
+    font-size: 30px;
+    margin-bottom: 35px;
+    font-weight: 700;
+}
 
-        th {
-            background: #243b64;
-            color: white;
-        }
+h2 {
+    color: #334155;
+    font-size: 21px;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    padding-left: 12px;
+    border-left: 5px solid #6366f1;
+}
 
-        .message {
-            color: green;
-            font-weight: bold;
-        }
+/* Success Message */
+
+.message {
+    color: #15803d;
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+/* Forms */
+
+form {
+    background: #f8fafc;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 15px;
+}
+
+input {
+    padding: 13px 15px;
+    margin: 8px;
+    width: 45%;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.12);
+}
+
+label {
+    color: #334155;
+    margin-left: 8px;
+    font-size: 14px;
+}
+
+/* Buttons */
+
+button {
+    padding: 12px 22px;
+    background: linear-gradient(135deg, #6366f1, #4338ca);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 8px;
+}
+
+button:hover {
+    background: #4338ca;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(99,102,241,0.2);
+}
+
+/* Search Form */
+
+form[action="/employees"] {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #f8fafc;
+}
+
+form[action="/employees"] input {
+    flex: 1;
+    min-width: 200px;
+    margin: 0;
+}
+
+form[action="/employees"] a {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #e2e8f0;
+    color: #334155;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+form[action="/employees"] a:hover {
+    background: #cbd5e1;
+}
+
+/* Employee Table */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    min-width: 750px;
+}
+
+th {
+    background: #243b64;
+    color: white;
+    padding: 16px 12px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+td {
+    padding: 14px 12px;
+    color: #334155;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+tr:nth-child(odd) {
+    background: #ffffff;
+}
+
+tbody tr:hover {
+    background: #eef2ff;
+    transition: 0.3s;
+}
+
+/* Action Links */
+
+td a {
+    display: inline-block;
+    color: #1d4ed8;
+    background: #dbeafe;
+    padding: 7px 13px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 3px;
+    transition: 0.3s;
+}
+
+td a:hover {
+    background: #2563eb;
+    color: white;
+}
+
+/* Delete Button */
+
+td form {
+    display: inline-block;
+    padding: 0;
+    margin: 3px;
+    background: transparent;
+    border: none;
+}
+
+td form button {
+    background: #dc2626;
+    padding: 7px 13px;
+    font-size: 13px;
+    margin: 0;
+}
+
+td form button:hover {
+    background: #b91c1c;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .container {
+        padding: 20px;
+        overflow-x: auto;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    input {
+        width: 100%;
+        margin: 8px 0;
+    }
+
+    form[action="/employees"] {
+        display: block;
+    }
+
+    form[action="/employees"] input {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    table {
+        min-width: 750px;
+    }
+}
+
     </style>
 </head>
 

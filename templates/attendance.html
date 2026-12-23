@@ -6,66 +6,195 @@
     <title>Attendance Management</title>
 
     <style>
-        body {
-            font-family: Arial;
-            background: #f2f4f8;
-            padding: 30px;
-        }
+        
+* {
+    box-sizing: border-box;
+}
 
-        .container {
-            background: white;
-            max-width: 1000px;
-            margin: auto;
-            padding: 30px;
-            border-radius: 10px;
-        }
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #e8eef9, #f5f7fc);
+    padding: 30px;
+    margin: 0;
+    color: #333;
+}
 
-        h1 {
-            color: #243b64;
-        }
+.container {
+    background: #dad8d8;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
 
-        select {
-            padding: 12px;
-            width: 300px;
-        }
+h1 {
+    color: #243b64;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #e8eef9;
+}
 
-        button {
-            padding: 12px 20px;
-            color: white;
-            border: none;
-            cursor: pointer;
-            margin: 5px;
-        }
+h2 {
+    color: #344b70;
+    font-size: 21px;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
 
-        .checkin {
-            background: green;
-        }
+label {
+    display: block;
+    font-weight: 600;
+    color: #344563;
+    margin-bottom: 10px;
+}
 
-        .checkout {
-            background: #2457a7;
-        }
+select {
+    padding: 13px 15px;
+    width: 100%;
+    max-width: 350px;
+    border: 1px solid #d5dce8;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+    cursor: pointer;
+}
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 25px;
-        }
+select:focus {
+    border-color: #2457a7;
+    box-shadow: 0 0 0 3px rgba(36, 87, 167, 0.12);
+}
 
-        th, td {
-            border: 1px solid #ddd;
-            padding: 12px;
-            text-align: center;
-        }
+button {
+    padding: 13px 25px;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
 
-        th {
-            background: #243b64;
-            color: white;
-        }
+.checkin {
+    background: #16a36a;
+}
 
-        .message {
-            color: green;
-            font-weight: bold;
-        }
+.checkin:hover {
+    background: #108052;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(22, 163, 106, 0.25);
+}
+
+.checkout {
+    background: #2457a7;
+}
+
+.checkout:hover {
+    background: #193f80;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(36, 87, 167, 0.25);
+}
+
+.message {
+    color: #168653;
+    font-weight: 600;
+    background: #eaf8f0;
+    padding: 12px 15px;
+    border-radius: 7px;
+    margin: 15px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+th,
+td {
+    border-bottom: 1px solid #e8edf4;
+    padding: 15px 12px;
+    text-align: center;
+    font-size: 14px;
+}
+
+th {
+    background: #243b64;
+    color: white;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+tr:hover td {
+    background: #f5f8fd;
+}
+
+td {
+    color: #45536a;
+}
+
+a {
+    display: inline-block;
+    color: #2457a7;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+a:hover {
+    color: #16a36a;
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 20px;
+        margin: 10px auto;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    select {
+        max-width: 100%;
+    }
+
+    button {
+        width: 100%;
+        margin: 7px 0;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    th,
+    td {
+        padding: 12px 10px;
+    }
+}
+
     </style>
 
 </head>
