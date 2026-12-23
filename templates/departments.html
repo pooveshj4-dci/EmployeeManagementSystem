@@ -2,55 +2,261 @@
 <html>
 <head>
     <title>Department Management</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a, #1e3a8a, #4338ca);
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+        }
+
+        /* Main Heading */
+
+        h1 {
+            text-align: center;
+            color: #1e293b;
+            font-size: 32px;
+            margin-bottom: 35px;
+            font-weight: 700;
+        }
+
+        h2 {
+            color: #334155;
+            font-size: 21px;
+            margin-bottom: 20px;
+            margin-top: 30px;
+            padding-left: 12px;
+            border-left: 5px solid #6366f1;
+        }
+
+        /* Success Message */
+
+        .message {
+            color: #15803d;
+            background: #dcfce7;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        /* Form */
+
+        form {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            font-size: 15px;
+            background: white;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #6366f1;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(99,102,241,0.12);
+        }
+
+        textarea {
+            height: 110px;
+            resize: vertical;
+        }
+
+        /* Add Button */
+
+        button {
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #6366f1, #4338ca);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(99,102,241,0.3);
+        }
+
+        /* Department Table */
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        th {
+            background: #312e81;
+            color: white;
+            padding: 17px;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        td {
+            padding: 16px;
+            color: #334155;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        tbody tr:hover {
+            background: #eef2ff;
+            transition: 0.2s;
+        }
+
+        /* Back Button */
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 13px 22px;
+            background: #0f766e;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #115e59;
+            transform: translateY(-2px);
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 768px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 22px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+
+            button,
+            .back-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+    </style>
 </head>
 
 <body>
 
-<h1>Department Management System</h1>
+<div class="container">
 
-<h2>Add Department</h2>
+    <h1>🏢 Department Management System</h1>
 
-<p style="color:green;">{{ message }}</p>
+    <h2>➕ Add Department</h2>
 
-<form method="POST">
+    <p class="message">{{ message }}</p>
 
-    <input type="text"
-           name="department_name"
-           placeholder="Department Name"
-           required>
+    <form method="POST">
 
-    <textarea name="description"
-              placeholder="Department Description"></textarea>
+        <input type="text"
+               name="department_name"
+               placeholder="Enter Department Name"
+               required>
 
-    <button type="submit">Add Department</button>
+        <textarea name="description"
+                  placeholder="Enter Department Description"></textarea>
 
-</form>
+        <button type="submit">+ Add Department</button>
 
-<h2>Department List</h2>
+    </form>
 
-<table border="1" cellpadding="10">
+    <h2>📋 Department List</h2>
 
-    <tr>
-        <th>ID</th>
-        <th>Department Name</th>
-        <th>Description</th>
-    </tr>
+    <div class="table-wrapper">
 
-    {% for department in departments %}
+        <table>
 
-    <tr>
-        <td>{{ department.department_id }}</td>
-        <td>{{ department.department_name }}</td>
-        <td>{{ department.description or '' }}</td>
-    </tr>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Department Name</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
 
-    {% endfor %}
+            <tbody>
 
-</table>
+                {% for department in departments %}
 
-<br>
+                <tr>
+                    <td>{{ department.department_id }}</td>
+                    <td>{{ department.department_name }}</td>
+                    <td>{{ department.description or '' }}</td>
+                </tr>
 
-<a href="/employees">Back to Employees</a>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a href="/employees" class="back-btn">
+        ← Back to Employees
+    </a>
+
+</div>
 
 </body>
 </html>

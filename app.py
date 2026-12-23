@@ -1,11 +1,35 @@
-from flask import Flask, render_template, request, redirect, url_for
-from db import get_db_connection
+import os
 import mysql.connector
+
 from decimal import Decimal, InvalidOperation
+
+from flask import (
+    Flask,
+    render_template,
+    request,
+    redirect,
+    url_for,
+    session
+)
+
+from db import get_db_connection
+from dotenv import load_dotenv
+from werkzeug.security import check_password_hash
+
+
+load_dotenv()
 
 app = Flask(__name__)
 
+app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
+
+if not app.config["SECRET_KEY"]:
+    raise RuntimeError("SECRET_KEY missing in .env")
+
+
 @app.route("/")
+def home():
+    return render_template("index.html")
 def home():
     return redirect(url_for("employees_page"))
 
@@ -744,5 +768,62 @@ def dashboard():
             connection.close()
 
     return render_template("dashboard.html", stats=stats)
+@app.before_request
+def require_login():
+
+    if request.endpoint in ["login", "static"]:
+        return None
+
+    if request.endpoint is None:
+        return None
+
+    if not session.get("admin_logged_in"):
+        return redirect(url_for("login"))
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+
+    error = ""
+
+    if request.method == "POST":
+
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+
+        admin_username = os.getenv("ADMIN_USERNAME", "")
+        password_hash = os.getenv("ADMIN_PASSWORD_HASH", "")
+
+        if (
+            admin_username
+            and password_hash
+            and username == admin_username
+            and check_password_hash(password_hash, password)
+        ):
+
+            session.clear()
+            session["admin_logged_in"] = True
+            session["admin_username"] = username
+
+            return redirect(url_for("home"))
+
+        error = "Invalid Username or Password!"
+
+    return render_template(
+        "login.html",
+        error=error
+    )
+
+
+@app.route("/logout", methods=["POST"])
+def logout():
+
+    session.clear()
+
+    return redirect(url_for("login"))
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
 if __name__ == "__main__":
     app.run(debug=True)

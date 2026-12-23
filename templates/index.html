@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #243b64;
+            text-align: center;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .card a {
+            display: inline-block;
+            background: #2457a7;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .logout {
+            text-align: right;
+            margin-top: 20px;
+        }
+
+        .logout button {
+            background: #dc3545;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Employee Management System</h1>
+
+    <h2>Welcome, {{ session.get('admin_username', 'Admin') }}!</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Employee Management</h3>
+            <a href="/employees">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>Department Management</h3>
+            <a href="/departments">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>Attendance Management</h3>
+            <a href="/attendance">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>Leave Management</h3>
+            <a href="/leave">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>Salary & Payroll</h3>
+            <a href="/payroll">Open</a>
+        </div>
+
+        <div class="card">
+            <h3>Admin Dashboard</h3>
+            <a href="/dashboard">Open</a>
+        </div>
+
+    </div>
+
+    <div class="logout">
+        <form method="POST" action="/logout">
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>
